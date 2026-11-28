@@ -6,7 +6,7 @@ argument-hint: "[pr-number | pr-url | description of the PR]"
 
 # Check the latest comments on a PR
 
-Never resolve threads, here or later: the user resolves every conversation. When you fix a comment after this skill, reply on its thread once the fix is pushed, in the user's voice, without asking first. Comments that need only a reply (no code change): draft and ask first.
+Never resolve threads, here or later: the user resolves every conversation. When you fix a comment after this skill, reply on its thread once the fix is pushed, in the user's voice, without asking first. Comments that need only a reply (no code change): post the reply in the user's voice without asking, and link it in the report. Start every reply you post on GitHub with `Cld: `, so readers can tell Claude wrote it.
 
 ## 1. Find the PR
 
@@ -79,7 +79,7 @@ Then one block per item, newest first:
 - **Status:** needs attention, answered, or outdated.
 - **Assessment:** for a question, the answer. For a finding, real / trade-off / false positive, with the evidence.
 - **Suggested action:** a code change (what and where) or a reply.
-- **Draft reply:** in the user's voice: casual, short, lowercase start, no AI phrasing.
+- **Reply:** in the user's voice, starting with `Cld: ` (e.g. `Cld: removed`): casual, short, lowercase after the prefix, no AI phrasing. Post it when the item needs only a reply, and link it; when it needs a code change, show it as a draft to post after the fix is pushed.
 
 Then one block per failed check:
 
@@ -89,4 +89,4 @@ Then one block per failed check:
 
 List running checks by name on one line.
 
-End with what blocks merge (unresolved threads, missing approval, failed checks), and offer to post the replies or make the changes.
+End with what blocks merge (unresolved threads, missing approval, failed checks), and offer to make the code changes.
