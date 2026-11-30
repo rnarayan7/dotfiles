@@ -48,10 +48,12 @@ If a bot body is long or HTML-heavy, fetch that one comment and strip tags:
 gh api repos/<owner>/<repo>/pulls/comments/<id> --jq '.body | gsub("<[^>]*>";"")'
 ```
 
-Checks that failed or are still running:
+Checks that failed or are still pending, with each one's description:
 ```bash
-gh pr checks <n> --json name,state,link -q '.[] | select(.state!="SUCCESS" and .state!="SKIPPED") | "\(.state) \(.name) \(.link)"'
+gh pr checks <n> --json name,state,link,description -q '.[] | select(.state!="SUCCESS" and .state!="SKIPPED") | "\(.state) \(.name) | \(.description) | \(.link)"'
 ```
+
+`Devin Review / pr-security-review` is a commit status, not a running job. It stays PENDING while any of its findings is unresolved, and its description counts them ("1 of 1 finding unresolved"). Never report it as running. Its findings are the review threads whose first comment starts with `🛡️ **pr-security-review:`; each unresolved one is an item in step 3, and the status clears only when the user resolves them. If the description counts more unresolved findings than there are unresolved security threads, the rest were not posted to GitHub: report the number and the status's link.
 
 For each failed check, find the cause. Take the `job=` ID from its depot.dev link and run `depot ci diagnose --job <id>`. For a link that is not depot.dev, run `gh run view <run-id> --log-failed`.
 
@@ -87,6 +89,6 @@ Then one block per failed check:
 - **Cause:** the error from the diagnosis, short.
 - **Fix:** the code change, label, or re-run that clears it.
 
-List running checks by name on one line.
+List running checks by name on one line. Report pr-security-review on its own line instead: "pr-security-review: N of M findings unresolved", naming the threads (or the Devin link for findings not posted).
 
-End with what blocks merge (unresolved threads, missing approval, failed checks), and offer to make the code changes.
+End with what blocks merge (unresolved threads, unresolved security findings, missing approval, failed checks), and offer to make the code changes.

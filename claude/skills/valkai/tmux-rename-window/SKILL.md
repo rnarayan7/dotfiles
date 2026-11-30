@@ -1,14 +1,16 @@
 ---
 name: tmux-rename-window
-description: Rename the current tmux window to the exact text the user gives. Use for /tmux-rename-window <name> or "rename my tmux window to X".
-argument-hint: "<window name>"
+description: Rename the current tmux window to the exact text the user gives, or with no text, to a short name for what the session is about. Use for /tmux-rename-window [name] or "rename my tmux window to X".
+argument-hint: "[window name]"
 ---
 
 # Rename the tmux window
 
 ## 1. Get the name
 
-Use the skill argument exactly as typed, with surrounding whitespace trimmed. Do not reword, shorten, or add a prefix. If the argument is empty, ask the user for a name.
+Use the skill argument exactly as typed, with surrounding whitespace trimmed. Do not reword, shorten, or add a prefix.
+
+If the argument is empty, write a name for the session's main topic yourself; do not ask. Keep it to 2–5 words, lowercase except proper nouns and IDs, and lead with the environment, service, or ticket ID when there is one (e.g. `zimmer-qa holmes oom`, `ENG-1234 indexing fix`).
 
 ## 2. Check for tmux
 
