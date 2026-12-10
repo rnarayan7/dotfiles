@@ -2,7 +2,7 @@
 
 Turn a link into a Linear ticket assigned to me, so `/scan` tracks it. Linear is the only store: the ticket holds the source link, and `/scan` reads the source again on each run to score it.
 
-This is the one part of `/scan` that writes. Show the draft and create the ticket only after I say yes.
+Show the draft and create the ticket only after I say yes.
 
 ## 1. Load the tools
 
