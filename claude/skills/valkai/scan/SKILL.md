@@ -1,15 +1,16 @@
 ---
 name: scan
-description: Find what people asked me that I have not dealt with, across Slack, Linear and GitHub, and rank it into my top priorities. Use for /scan, "what do I owe people", "what's waiting on me", or "what should I work on next".
-argument-hint: "[days]"
+description: Find what people asked me that I have not dealt with, across Slack, Linear and GitHub, and rank it into my top priorities; or, with "add <link>", turn a Slack, GitHub or other link into a Linear ticket on my list. Use for /scan, /scan add, "what do I owe people", "what's waiting on me", "track this", or "what should I work on next".
+argument-hint: "[days] | add <link>"
 ---
 
 # Scan for open loops
 
-Read-only. Do not post, react, comment, mark notifications read or change tickets. Offer follow-ups at the end (draft a reply, open a link); do them only after the user says yes.
+Read-only. Do not post, react, comment, mark notifications read or change tickets. Offer follow-ups at the end (draft a reply, open a link, `/scan add` an item); do them only after the user says yes.
 
 ## 1. Read the arguments
 
+* **add <link>:** follow `add.md` in this skill's folder and stop. Do not run the scan.
 * **Days:** a number sets the window. The default is 7. Compute `SINCE` (`YYYY-MM-DD`) with `date -v-<days>d +%F`.
 
 ## 2. Load the tools
@@ -30,6 +31,7 @@ Run every source in parallel. `MY_ID` is my Slack user ID from the Slack tool de
 3b. **Slack, my promises:** from the step 3 results and my DMs, keep messages where I commit to work: "I'll", "will do", "on it", "can do", "lost track", or a numbered to-do list. Read the thread; the promise is open if no later message, merged PR or closed ticket shows it done.
 4. **Linear inbox:** `get_notifications` with `unreadOnly: true`, `limit: 50`. Keep only `createdAt` on or after `SINCE` and types for assignments, mentions and comments (`issueAssignedToYou`, `issueMention`, `issueCommentMention`, `issueNewComment`). Drop `issueUnblocked`, `issueStatusChanged` and project notices; the inbox holds months of them.
 5. **Linear, my open tickets:** `list_issues` with `assignee: "me"`, `updatedAt: "-P30D"`, `limit: 250`, fields `title, status, statusType, priority, dueDate, updatedAt, url`. The result is large (about 70 KB) and is saved to a file; filter it with `jq` for `statusType` not `completed` or `canceled`, and list only Urgent or High priority, a due date, or tickets assigned in the window. Do not read the whole file.
+5b. **Linear, tickets I added with `/scan add`:** `list_issues` with `assignee: "me"`, `query: "Source:"`, `limit: 50`, fields `title, status, statusType, priority, dueDate, createdAt, url, description`. Keep open tickets whose description has a `Source: <link>` line. Always list these, whatever their priority. Read each Slack source thread again (it counts toward the 30-thread cap) and score the ticket with the source's signals: the original ask, nudges after it, and promises. Join the ticket with the same Slack item from steps 1–3, so it shows once.
 6. **GitHub, direct review requests:** `gh search prs "user-review-requested:@me" --state open --draft=false --json number,title,url,author,createdAt --limit 50` (there is no `--user-review-requested` flag). Use this, not `review_requested` notifications: those also list closed PRs and team requests.
 6b. **GitHub mentions:** `gh api 'notifications?all=false&since=SINCET00:00:00Z' --paginate --jq '.[] | select(.reason == "mention" or .reason == "assign") | {reason, title: .subject.title, url: .subject.url, updated_at}'`. Turn API URLs into web URLs (`api.github.com/repos/O/R/pulls/N` → `github.com/O/R/pull/N`).
 7. **GitHub, my PRs that need me:** two searches, no per-PR calls:
