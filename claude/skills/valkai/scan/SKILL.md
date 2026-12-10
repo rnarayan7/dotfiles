@@ -1,16 +1,19 @@
 ---
 name: scan
-description: Find what people asked me that I have not dealt with, across Slack, Linear and GitHub, and rank it into my top priorities; or, with "add <link>", turn a Slack, GitHub or other link into a Linear ticket on my list. Use for /scan, /scan add, "what do I owe people", "what's waiting on me", "track this", or "what should I work on next".
-argument-hint: "[days] | add <link>"
+description: Rank what people asked me across Slack, Linear and GitHub; add a link as a ticket; or update tickets that shipped. Use for /scan, /scan add, /scan update, "what's waiting on me".
+argument-hint: "[days] | add <link> | update [number | ticket | PR | Slack link]"
 ---
 
 # Scan for open loops
 
-Read-only. Do not post, react, comment, mark notifications read or change tickets. Offer follow-ups at the end (draft a reply, open a link, `/scan add` an item); do them only after the user says yes.
+The scan is read-only; only `add` and `update` write, each after a yes. Do not post, react, comment, mark notifications read or change tickets. Offer follow-ups at the end (draft a reply, open a link, `/scan add` or `/scan update` an item); do them only after the user says yes.
+
+Keep every reply short, in all modes: lead with the answer, use terse bullets, and leave out background and evidence the user did not ask for. Follow-up questions about an item get a few lines, not a report. Short lines do not mean fewer scan items: always list the top 10.
 
 ## 1. Read the arguments
 
 * **add <link>:** follow `add.md` in this skill's folder and stop. Do not run the scan.
+* **update [item]:** follow `update.md` in this skill's folder and stop.
 * **Days:** a number sets the window. The default is 7. Compute `SINCE` (`YYYY-MM-DD`) with `date -v-<days>d +%F`.
 
 ## 2. Load the tools
@@ -68,7 +71,7 @@ Fit one screen. No tables. Link every item.
 **Top priorities**
 1. 🤝 <one-line ask> · <person> · <age> · [link] · 14 (promised +5, nudged +4)
 2. ⛔ <one-line ask> · <person> · <age> · [link] · 9 (named ask +4, assigned +2)
-…max 10. Icons and points come from ranking.md.
+…10 items, fewer only when fewer are open. Icons and points come from ranking.md.
 
 **Also open:** <n> lower items (say "all" to list them)
 **Skipped:** <sources not connected, or "Slack threads capped at 30">

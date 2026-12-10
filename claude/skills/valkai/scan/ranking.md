@@ -11,7 +11,9 @@ Score each open item by adding the points of every signal that applies. Sort by 
 | Named ask to me | +4 | A DM to me, or an @mention of me with a question or request. Not a cc or FYI. |
 | Live incident | +4 | An alert still firing, or an outage or incident thread with activity in the last 24 hours. A customer name, "security" or "malware" in a title alone does not count. |
 | Assigned to me by someone else | +2 | A Linear assignment from another person inside the window. |
-| Urgent or High priority | +2 | Linear priority 1 or 2. |
+| Urgent priority | +8 | Linear priority 1 on the item's ticket, or on the ticket joined to a Slack or GitHub item. |
+| High priority | +4 | Linear priority 2, read the same way. |
+| Low priority | −2 | Linear priority 4, read the same way. |
 | Due soon | +2 | Due date within 3 days or past. |
 | My PR is blocked | +2 | Changes requested or failing checks on my non-draft PR. |
 | Age | +1 per 2 days, max 3 | Days since the first ask or assignment. |
@@ -29,3 +31,4 @@ When I say an item should rank higher or lower, name the signal that misjudged i
 ## History
 
 - 2026-12-10: first version. Promises and nudges score above review requests; topic words no longer count as an incident.
+- 2026-12-10: Linear priority sets rank: Urgent +8, High +4, Low −2 (was Urgent or High +2). To boost a Slack or GitHub item, `/scan add` it and set the ticket's priority.
