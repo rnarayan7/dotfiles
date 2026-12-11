@@ -22,7 +22,7 @@ Score each open item by adding the points of every signal that applies. Sort by 
 
 ## Icons
 
-Use the icon of the signal that gave the most points: 🔥 live incident, 🤝 promised, 🔁 nudge, ⛔ named ask or blocked PR, 📅 due, priority or assigned, • other.
+Use the icon of the signal that gave the most points: 🔥 live incident, 🤝 promised, 🔁 nudge, ⛔ named ask or blocked PR, 📅 due, priority or assigned, 👀 review request, 📌 other. Every item gets one emoji; never a bare bullet.
 
 ## Changing the rules
 
